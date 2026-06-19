@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reeya Gyanmote — Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #161c28;
+    --bg-panel: #1d2433;
+    --bg-panel-hover: #232b3d;
+    --line: #2e3850;
+    --text: #e9ecf2;
+    --text-dim: #8b96ad;
+    --accent: #ff8a3d;
+    --accent-dim: #8a5a35;
+    --ok: #5fd99a;
+    --slate: #4d6a91;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Header / status bar ── */
+  .statusbar {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-panel);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 10px 0;
+    letter-spacing: 0.02em;
+  }
+  .statusbar .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-right: 6px; box-shadow: 0 0 6px var(--ok); }
+
+  /* ── Hero ── */
+  header.hero {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .role {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+  .role .pipe { color: var(--line); margin: 0 8px; }
+  .contact-row {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    font-family: var(--mono); font-size: 13px;
+  }
+  .contact-row a, .contact-row span { color: var(--text-dim); }
+  .contact-row a:hover { color: var(--accent); }
+
+  .blurb { max-width: 640px; margin-top: 28px; color: var(--text); font-size: 15.5px; }
+
+  /* ── Section headers ── */
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  .section-head {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 32px;
+  }
+  .section-head h2 {
+    font-size: 13px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .section-head .rule { height: 1px; background: var(--line); flex: 1; }
+
+  /* ── Project cards (spec-sheet style) ── */
+  .project {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .project:hover { border-color: var(--accent-dim); background: var(--bg-panel-hover); }
+
+  .project-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 20px 24px 16px;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .project-title { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
+  .project-meta { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+  .status-badge {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ok); border: 1px solid var(--ok); border-radius: 20px;
+    padding: 3px 10px; white-space: nowrap; height: fit-content;
+  }
+
+  .project-body { padding: 0 24px 24px; }
+  .project-body p { margin: 0 0 14px; font-size: 14.5px; color: var(--text); }
+  .project-body ul { margin: 0 0 14px; padding-left: 18px; font-size: 14.5px; }
+  .project-body li { margin-bottom: 6px; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; color: var(--slate);
+    border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px;
+  }
+
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 13px; margin-top: 10px;
+  }
+
+  /* ── Diagram block ── */
+  .diagram {
+    background: #10141d;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--slate);
+    overflow-x: auto;
+    white-space: pre;
+    margin: 14px 0;
+    line-height: 1.45;
+  }
+
+  /* ── Skills grid ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .skill-cell { background: var(--bg-panel); padding: 18px 20px; }
+  .skill-cell h3 {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--accent); margin: 0 0 8px;
+  }
+  .skill-cell p { margin: 0; font-size: 13.5px; color: var(--text-dim); }
+
+  /* ── Certifications ── */
+  .cert-list { list-style: none; padding: 0; margin: 0; }
+  .cert-list li {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+    font-size: 14px; gap: 12px; flex-wrap: wrap;
+  }
+  .cert-list li:last-child { border-bottom: none; }
+  .cert-name { font-weight: 500; }
+  .cert-org { color: var(--text-dim); font-size: 13px; }
+  .cert-date { font-family: var(--mono); font-size: 12px; color: var(--slate); white-space: nowrap; }
+
+  footer {
+    padding: 40px 0 60px;
+    font-family: var(--mono); font-size: 12px; color: var(--text-dim);
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .project-head { flex-direction: column; }
+    header.hero { padding: 48px 0 36px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .project { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="wrap">
+    <span><span class="dot"></span>STATUS: AVAILABLE FOR INTERNSHIP — FALL 2026</span>
+    <span>BUILD: UC MERCED · CS&E · EXPECTED 2028</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">// Engineering Portfolio</div>
+    <h1>Reeya Gyanmote</h1>
+    <div class="role">Computer Science &amp; Engineering<span class="pipe">|</span>Systems Design · Algorithms · Applied AI</div>
+    <div class="contact-row">
+      <a href="mailto:rgyanmot@gmail.com">rgyanmot@gmail.com</a>
+      <span>925-486-7669</span>
+      <a href="https://www.linkedin.com/in/reeya-gyanmote-138219357/" target="_blank" rel="noopener">linkedin.com/in/reeya-gyanmote</a>
+      <span>San Ramon, CA</span>
+    </div>
+    <p class="blurb">
+      I build systems by starting with the design, not the code: define the interfaces, document the architecture,
+      then implement and verify against requirements. This portfolio collects projects and applied technical work
+      that show that process end-to-end — from UML diagrams and ER models to working, tested software.
+    </p>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><h2>Projects</h2><div class="rule"></div></div>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <h3 class="project-title">Paint Application</h3>
+          <div class="project-meta">C++ · Apr–May 2025</div>
+        </div>
+        <span class="status-badge">verified</span>
+      </div>
+      <div class="project-body">
+        <p>Real-time GUI drawing application with a modular, object-oriented architecture separating input handling, tool state, and rendering into independently testable components.</p>
+        <div class="diagram">Input Handler ──▶ Tool Manager ──▶ Shape Renderer
+                              │
+                              ▼
+                       Canvas State (undo/redo)</div>
+        <ul>
+          <li>Built a <code>Shape</code> base class hierarchy (Line, Rectangle, Circle) for extensible rendering</li>
+          <li>Validated real-time responsiveness under continuous mouse-move input</li>
+          <li>Tested edge cases: off-canvas drawing, rapid tool switching, overlapping shapes</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">C++</span><span class="tag">OOP</span><span class="tag">Real-Time Rendering</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <h3 class="project-title">Wordle Game</h3>
+          <div class="project-meta">C++ · Nov–Dec 2024</div>
+        </div>
+        <span class="status-badge">verified</span>
+      </div>
+      <div class="project-body">
+        <p>Wordle-style word game integrating three subsystems — word validation, game state, and color-coded feedback — into one cohesive application.</p>
+        <div class="diagram">Word List Module ◀──▶ Game State Module ──▶ Feedback Renderer
+   (validation)         (guesses/attempts)      (color-coded tiles)</div>
+        <ul>
+          <li>Designed test cases up front — repeated letters, invalid words, exhausted guesses — before writing feedback logic</li>
+          <li>Caught and fixed a repeated-letter coloring bug common to Wordle implementations</li>
+          <li>Kept feedback computation as a pure function for independent testability</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">C++</span><span class="tag">State Management</span><span class="tag">Test Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <h3 class="project-title">System Design Artifacts</h3>
+          <div class="project-meta">Java · UML · ER Modeling · Walmart Forage Simulation, Jun 2026</div>
+        </div>
+        <span class="status-badge">verified</span>
+      </div>
+      <div class="project-body">
+        <p>Architecture and data-modeling work translating Walmart shipping and pet-department requirements into verifiable design artifacts before implementation.</p>
+        <div class="diagram">DataProcessor
+ ├─ mode: ProcessingMode
+ ├─ dbConnection: DBConnector
+ └─▶ BatchMode | RealTimeMode
+
+Product ─1:N─▶ InventoryStock ◀─N:1─ Warehouse
+   │
+   └─1:N─▶ OrderItem</div>
+        <ul>
+          <li>Built a custom heap data structure in Java — O(log n) insertion/extraction — for a shipping priority queue</li>
+          <li>Designed a UML class diagram modeling two distinct operating modes sharing one DB interface</li>
+          <li>Modeled a normalized ER schema for multi-warehouse inventory and order tracking</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Java</span><span class="tag">UML</span><span class="tag">Database Design</span><span class="tag">Requirements Modeling</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div>
+          <h3 class="project-title">Cloud System Validation</h3>
+          <div class="project-meta">Python · Verizon Forage Simulation, Feb 2026</div>
+        </div>
+        <span class="status-badge">verified</span>
+      </div>
+      <div class="project-body">
+        <p>Command-line Python test scripts validating a hypothetical VPN product against core cloud-native architecture requirements.</p>
+        <ul>
+          <li><strong>Redundancy</strong> — simulated component failure, verified failover behavior</li>
+          <li><strong>Resiliency</strong> — tested recovery time and state consistency post-outage</li>
+          <li><strong>Least-privilege</strong> — audited permission scopes per service, flagged over-privileged components</li>
+        </ul>
+        <p>Findings were consolidated into a technical presentation translating raw test results into architectural recommendations for the engineering team.</p>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Integration Testing</span><span class="tag">Cloud Architecture</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><h2>Skills</h2><div class="rule"></div></div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <h3>Languages</h3>
+        <p>Java, C++, C#, Python</p>
+      </div>
+      <div class="skill-cell">
+        <h3>Systems &amp; Architecture</h3>
+        <p>UML modeling, ER design, requirements documentation, integration testing</p>
+      </div>
+      <div class="skill-cell">
+        <h3>Tools</h3>
+        <p>Git, Replit, Unity, STEAMplug</p>
+      </div>
+      <div class="skill-cell">
+        <h3>AI-Assisted Development</h3>
+        <p>ChatGPT, Copilot, Claude — prompt engineering, workflow automation</p>
+      </div>
+      <div class="skill-cell">
+        <h3>Design</h3>
+        <p>Adobe Photoshop, Adobe Illustrator</p>
+      </div>
+      <div class="skill-cell">
+        <h3>Coursework</h3>
+        <p>Algorithm Design &amp; Analysis, Computer Organization &amp; Assembly Language, Data Structures, Discrete Mathematics</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head"><h2>Certifications</h2><div class="rule"></div></div>
+    <ul class="cert-list">
+      <li>
+        <div><span class="cert-name">Advanced Software Engineering Virtual Experience</span> <span class="cert-org">— Walmart USA</span></div>
+        <span class="cert-date">JUN 2026</span>
+      </li>
+      <li>
+        <div><span class="cert-name">AI in Action Job Simulation</span> <span class="cert-org">— Vista Equity Partners</span></div>
+        <span class="cert-date">JAN 2026</span>
+      </li>
+      <li>
+        <div><span class="cert-name">Cloud Platform Job Simulation</span> <span class="cert-org">— Verizon</span></div>
+        <span class="cert-date">FEB 2026</span>
+      </li>
+      <li>
+        <div><span class="cert-name">Product Management Job Simulation</span> <span class="cert-org">— Electronic Arts</span></div>
+        <span class="cert-date">NOV 2025</span>
+      </li>
+      <li>
+        <div><span class="cert-name">Cyber Job Simulation</span> <span class="cert-org">— Deloitte Australia</span></div>
+        <span class="cert-date">AUG 2025</span>
+      </li>
+      <li>
+        <div><span class="cert-name">Cybersecurity Virtual Experience Program</span> <span class="cert-org">— Mastercard</span></div>
+        <span class="cert-date">JUN 2025</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 Reeya Gyanmote · Built with intent, documented like a system · <a href="https://github.com/" target="_blank" rel="noopener">View source on GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
